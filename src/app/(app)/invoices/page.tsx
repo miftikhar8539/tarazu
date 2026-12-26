@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InvoiceTable } from "@/components/invoice-table";
-import { Empty, Filters, Head, listQuery, Note, Pages, Search } from "@/components/parts";
+import { Note } from "@/components/note";
+import { Empty, Filters, Head, listQuery, Pages, Search } from "@/components/parts";
 import { today } from "@/lib/format";
 import { listInvoices, PER_PAGE } from "@/server/read";
 import { requireUser } from "@/server/session";

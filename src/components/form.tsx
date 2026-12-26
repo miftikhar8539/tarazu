@@ -73,6 +73,7 @@ export function Hold({ action, fields, children }: { action: Action; fields: Rec
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const form = useRef<HTMLFormElement>(null);
   const stop = () => { clearTimeout(timer.current); setMode((m) => (m === "holding" ? "idle" : m)); };
+  const twice = () => { if (mode === "sure") { setMode("idle"); form.current?.requestSubmit(); } else setMode("sure"); };
   return (
     <form action={send} ref={form} className="holder">
       {Object.entries(fields).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
@@ -83,11 +84,12 @@ export function Hold({ action, fields, children }: { action: Action; fields: Rec
         onKeyDown={(e) => {
           if (e.key !== "Enter" && e.key !== " ") return;
           e.preventDefault();
-          if (e.repeat) return;
-          if (mode === "sure") { setMode("idle"); form.current?.requestSubmit(); } else setMode("sure");
+          if (!e.repeat) twice();
         }}
+        // Screen readers and voice control send a click without a pointer.
+        onClick={(e) => { if (e.detail === 0) twice(); }}
         onBlur={() => setMode("idle")}
-      ><span>{pending ? "One moment" : mode === "sure" ? "Press Enter again" : children}</span></button>
+      ><span>{pending ? "One moment" : mode === "sure" ? "Press again to confirm" : children}</span></button>
       {state?.error && <p className="mistake" role="alert">{state.error}</p>}
     </form>
   );

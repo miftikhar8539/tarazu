@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { logOut } from "@/app/login/actions";
 import { Nav } from "@/components/nav";
-import { requireUser } from "@/server/session";
+import { isDemo, requireUser } from "@/server/session";
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await requireUser();
@@ -15,7 +15,10 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <form action={logOut} className="me"><span>{user.name}<small>{user.role === "owner" ? "Owner" : "Staff"}</small></span><button className="plain">Log out</button></form>
         </div>
       </header>
-      <main id="main" className="wrap">{children}</main>
+      <main id="main" className="wrap">
+        {children}
+        {isDemo() && <p className="shared">Demo with sample data. Other visitors can see what you type, so use no real names or numbers. It starts fresh every day.</p>}
+      </main>
     </div>
   );
 }

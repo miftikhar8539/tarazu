@@ -60,7 +60,9 @@ h2{font:400 clamp(1.3rem,2vw,1.6rem)/1.15 var(--head);text-transform:uppercase;t
 .nav a[aria-current]::after,.nav a:hover::after{transform:scaleX(1) skewX(-30deg)}
 .me{margin-left:auto;display:flex;align-items:center;gap:1.25rem;line-height:1.2}
 .me span{font-weight:600}.me small{display:block;font-size:.875rem;font-weight:400;opacity:.85}
-.app main{padding-block:clamp(1.75rem,4vw,3rem) 5rem}
+.app main{padding-block:clamp(1.75rem,4vw,3rem) 2.5rem;display:flex;flex-direction:column;min-height:calc(100svh - 4.5rem)}
+.app main>*{width:100%}
+.shared{margin-top:auto;padding-top:4rem;color:var(--soft);font-size:.875rem;max-width:none}
 
 .pagehead{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-bottom:clamp(1.25rem,3vw,2rem)}
 .pagehead h1{flex:1 1 16rem}
@@ -105,7 +107,7 @@ h2{font:400 clamp(1.3rem,2vw,1.6rem)/1.15 var(--head);text-transform:uppercase;t
 .months ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.5rem,2vw,1.75rem);height:15rem;border-bottom:3px solid var(--ink)}
 .months li{display:flex;flex-direction:column;justify-content:flex-end;position:relative;text-align:center;font-weight:600}
 .months li>span:last-child{position:absolute;inset:auto 0 -2.1rem}
-.months i{background:var(--blue);display:block;min-height:2px}
+.months i{background:var(--blue);display:block;height:var(--part);min-height:2px}
 .months .now i{background:repeating-linear-gradient(135deg,var(--blue) 0 6px,#8791ba 6px 9px)}
 .bar-label{font-size:.9375rem;padding-bottom:.35rem;font-variant-numeric:tabular-nums}
 .months .hint{margin-top:2.75rem}
@@ -190,15 +192,15 @@ aside>p{color:var(--soft);margin-bottom:1.25rem}
 .sums>div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0}
 .sums .grand{border-top:3px solid var(--ink);margin-top:.4rem;padding-top:.7rem;font-weight:700;font-size:1.25rem}
 .invoice{margin-top:0}
-.paper{border:1px solid var(--line);padding:clamp(1.25rem,3vw,2.5rem);position:relative;background:linear-gradient(172deg,var(--red) 0 .75rem,transparent calc(.75rem + 1px)) 0 0/100% 5rem no-repeat;padding-top:clamp(4.5rem,8vw,6rem);overflow:hidden}
+.paper{border:1px solid var(--line);padding:clamp(1.25rem,3vw,2.5rem);position:relative;background:#fff;padding-top:clamp(4.5rem,8vw,6rem);overflow:hidden}
 .paper::before{content:"";position:absolute;inset:0 0 auto;height:3.75rem;background:linear-gradient(176.5deg,var(--blue) 0 42%,#fff 42.5% 47%,var(--red) 47.5% 60%,transparent 60.5%)}
-.paper{background:#fff}
+.paper .mark-off{display:block;color:var(--red);font-size:1.0625rem}
 .paper header{display:flex;justify-content:space-between;gap:1.5rem;margin-bottom:1.75rem}
 .paper .company{font:400 1.6rem/1.1 var(--head);text-transform:uppercase}
 .paper header p{color:var(--soft)}
 .paper .to{margin-bottom:1.5rem}.paper .to span{display:block;color:var(--soft)}.paper .to a{font-weight:650}
 .paper th{border-block:1px solid var(--ink);padding:.55rem .75rem .55rem 0}.paper td{padding:.7rem .75rem .7rem 0;border-bottom:1px solid var(--line)}
-.paper tr>:last-child{padding-right:0}
+.paper tr>:last-child{padding-right:0;white-space:nowrap}
 .paper .sums{margin:1.25rem 0 0 auto;max-width:20rem}
 .invoice aside{position:sticky;top:6rem;display:grid;gap:1.25rem}
 .invoice aside .beam{max-width:20rem;margin-inline:auto}
@@ -217,11 +219,12 @@ section>.log{margin-top:1rem}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:4.5rem}
 .top a{font-weight:650;color:var(--ink);padding:.6rem 0}
 .hero{position:relative;isolation:isolate;background:var(--blue);color:#fff;overflow:hidden}
-.hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1}
-.hero::before{background:var(--red);clip-path:polygon(0 0,100% 0,100% 12%,0 34%)}
-.hero::after{background:#fff;clip-path:polygon(0 34%,100% 12%,100% 13.2%,0 35.2%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(2.5rem,6vw,5.5rem);min-height:min(44rem,calc(100svh - 4.5rem))}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1}
+.hero{--cut:clamp(4.5rem,13vw,11rem)}
+.hero::before,.hero::after{content:"";position:absolute;inset:0 0 auto;height:var(--cut);z-index:-1}
+.hero::before{background:#fff;clip-path:polygon(0 0,100% 0,100% 24%,0 100%)}
+.hero::after{background:var(--red);clip-path:polygon(0 0,100% 0,100% calc(24% - .55rem),0 calc(100% - .55rem))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:calc(var(--cut) + .5rem) clamp(2.5rem,5vw,4.5rem);min-height:min(48rem,calc(100svh - 4.5rem))}
+.hero h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:1}
 .hero .wrap>div:first-child>p{margin:1.4rem 0 2rem;max-width:46ch;font-size:clamp(1.0625rem,1.4vw,1.2rem)}
 .hero-scale{display:grid;gap:1.5rem;justify-items:center}
 .hero-scale .beam{max-width:32rem}
@@ -230,10 +233,9 @@ section>.log{margin-top:1rem}
 .tell{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem 2rem;min-height:4.5rem}
 .tell p{min-width:14rem}.tell strong{display:block;font:400 2.1rem/1 var(--head);text-transform:uppercase}
 @media(prefers-reduced-motion:no-preference){
-  .hero::before{animation:cut .9s var(--ease) both}.hero::after{animation:cutline .9s var(--ease) both}
+  .hero::before,.hero::after{animation:cut .8s var(--ease) both;transform-origin:0 0}
   .hero .beam .arm{animation:hang 1.6s cubic-bezier(.3,1.6,.5,1) both}.hero .beam .pan{animation:hang-pan 1.6s cubic-bezier(.3,1.6,.5,1) both}
-  @keyframes cut{from{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
-  @keyframes cutline{from{clip-path:polygon(0 0,100% 0,100% 1.2%,0 1.2%)}}
+  @keyframes cut{from{transform:scaleY(0)}}
   @keyframes hang{from{transform:rotate(0)}}
   @keyframes hang-pan{from{transform:rotate(0)}}
 }
@@ -278,7 +280,10 @@ section>.log{margin-top:1rem}
   .three,.pair{grid-template-columns:minmax(0,1fr)}
   .search,.search input[type=search]{width:100%}
   .tools{gap:.5rem}
-  .months ol{gap:.4rem}.bar-label{font-size:.75rem;white-space:nowrap}
+  .months ol{display:block;height:auto;border-bottom:0;border-top:3px solid var(--ink)}
+  .months li{display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;gap:.75rem;align-items:center;text-align:left;padding-block:.6rem;border-bottom:1px solid var(--line)}
+  .months li>span:last-child{position:static;grid-area:1/1}.months i{grid-area:1/2;height:1.1rem;width:var(--part);min-width:2px}
+  .bar-label{grid-area:1/3;padding:0;white-space:nowrap}.months .hint{margin-top:1rem}
   .list thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .list,.list tbody,.list tr,.list td{display:block}
   .list tr{padding:.85rem 0;border-bottom:1px solid var(--line)}
@@ -300,8 +305,8 @@ section>.log{margin-top:1rem}
 @media(min-width:150rem){html{font-size:131.25%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{
-  .bar,.pagehead,.invoice aside,.notice,.skip{display:none!important}
-  .app main{padding:0}.two.wide.invoice{display:block}
+  .bar,.pagehead,.invoice aside,.notice,.skip,.shared{display:none!important}
+  .app main{padding:0;display:block}.two.wide.invoice{display:block}
   .paper{border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .paper td:nth-child(3),.paper th:nth-child(3){display:table-cell}
   a{color:inherit;text-decoration:none}

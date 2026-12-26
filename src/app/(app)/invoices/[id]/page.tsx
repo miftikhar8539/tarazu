@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Beam } from "@/components/beam";
 import { Field, Form, Hold, Submit } from "@/components/form";
 import { Print } from "@/components/nav";
-import { Head, listQuery, Note, pageId, standing } from "@/components/parts";
+import { Note } from "@/components/note";
+import { Head, listQuery, pageId, standing } from "@/components/parts";
 import { count, money, niceDate, percent, plain, today } from "@/lib/format";
 import { getInvoice, getSettings } from "@/server/read";
 import { requireUser } from "@/server/session";
@@ -40,7 +41,7 @@ export default async function Invoice({ params, searchParams }: PageProps<"/invo
         <article className="paper">
           <header>
             <div><strong className="company">{shop.company}</strong><p>{shop.address}<br />{shop.phone}</p></div>
-            <div className="r"><h2>{title}</h2><p>{niceDate(invoice.issuedOn)}<br />Pay before {niceDate(invoice.dueOn)}</p></div>
+            <div className="r"><h2>{title}</h2>{invoice.status !== "issued" && <strong className="mark-off">{invoice.status === "void" ? "Cancelled" : "Not issued yet"}</strong>}<p>{niceDate(invoice.issuedOn)}<br />Pay before {niceDate(invoice.dueOn)}</p></div>
           </header>
           <p className="to"><span>For</span><Link href={`/customers/${customer.id}`}>{customer.name}</Link>{customer.city && <>, {customer.city}</>}</p>
           <table>

@@ -1,7 +1,9 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Beam } from "@/components/beam";
-import { Head, listQuery, Note } from "@/components/parts";
+import { Note } from "@/components/note";
+import { Head, listQuery } from "@/components/parts";
 import { count, daysLate, money, monthName, today } from "@/lib/format";
 import { dashboard } from "@/server/read";
 import { requireUser } from "@/server/session";
@@ -58,7 +60,7 @@ export default async function Home({ searchParams }: PageProps<"/home">) {
           {d.series.map((m) => (
             <li key={m.month} className={m.month === d.month ? "now" : undefined}>
               <span className="bar-label">{money(Math.round(m.sum / 100_000) * 100_000)}</span>
-              <i style={{ height: `${(m.sum / top) * 100}%` }} />
+              <i style={{ "--part": `${(m.sum / top) * 100}%` } as CSSProperties} />
               <span>{monthName(m.month)}</span>
             </li>
           ))}

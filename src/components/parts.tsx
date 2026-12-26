@@ -66,13 +66,4 @@ export async function listQuery(params: Promise<Record<string, string | string[]
   return { q: text(p.q), show: text(p.show), note: text(p.note), page: Math.min(10_000, Math.max(1, Number.parseInt(text(p.page), 10) || 1)) };
 }
 
-const NOTES: Record<string, string> = {
-  owner: "That page is for the owner. Log in as owner to see it.",
-  issued: "Invoice issued. The goods are out of stock now.",
-  draft: "Draft saved. Nothing left the stock yet.",
-  saved: "Saved.",
-  deleted: "Draft deleted.",
-};
-export const Note = ({ note }: { note: string }) => (NOTES[note] ? <p className={`notice ${note === "owner" ? "bad" : "good"}`} role="status">{NOTES[note]}</p> : null);
-
 export const pageId = (text: string) => (/^\d{1,9}$/.test(text) ? Number(text) : 0);
