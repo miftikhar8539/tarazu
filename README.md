@@ -2,6 +2,8 @@
 
 A small ERP for shops and wholesalers: stock, invoices, payments, customers and an admin panel. Built with Next.js, TypeScript and PostgreSQL.
 
+**Live demo: https://tarazu-erp.vercel.app** Open it as owner or as staff, no account needed. The data is made up and goes back to the start once a day.
+
 *Tarazu* is the Urdu word for a scale. The scale on the screen hangs to one side while an invoice is unpaid and is level when it is settled.
 
 ## What it does
